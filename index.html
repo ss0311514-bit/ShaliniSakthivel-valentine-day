@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Shalini ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+    overflow-x:hidden;
+    text-align:center;
+}
+.section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+h1{color:#ff4f91;}
+h2{color:#ff6fa5;}
+p{font-size:18px;color:#444;max-width:700px;}
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4f91;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+button:hover{transform:scale(1.05);}
+
+img{
+    max-width:280px;
+    border-radius:20px;
+    margin:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.heart{
+    position:fixed;
+    top:-10px;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(100vh);opacity:0;}
+}
+
+.ring{
+    width:150px;height:150px;
+    border:10px solid gold;
+    border-radius:50%;
+    animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ❤️ Welcome -->
+<div class="section">
+<h1>Hi Shalini ❤️</h1>
+<h2>Something Special For You</h2>
+<button onclick="scrollNext()">Start</button>
+</div>
+
+<!-- ❤️ Secret Message -->
+<div class="section">
+<h1>I luvvvvv uuuuuuuuu Shalini ❤️</h1>
+<p>We are together for 5 months 💕</p>
+<p>Namma eppavumae onnadhan iruppom ❤️</p>
+<button onclick="scrollNext()">Next</button>
+</div>
+
+<!-- ❤️ Poem -->
+<div class="section">
+<h2>For My Love 💖</h2>
+<p>
+You are my calm in every storm,<br>
+My forever in every form,<br>
+My today, tomorrow and always true,<br>
+Every heartbeat whispers you,<br>
+My whole life begins and ends with you ❤️
+</p>
+<button onclick="scrollNext()">Next</button>
+</div>
+
+<!-- ❤️ Photos -->
+<div class="section">
+<h2>Our Memories 📸</h2>
+<img src="images/p1.jpg">
+<img src="images/p2.jpg">
+<img src="images/p3.jpg">
+<img src="images/p4.jpg">
+<img src="images/p5.jpg">
+<img src="images/p6.jpg">
+<img src="images/p7.jpg">
+<img src="images/p8.jpg">
+<img src="images/p9.jpg">
+<img src="images/p10.jpg">
+<img src="images/p11.jpg">
+<img src="images/p12.jpg">
+<button onclick="scrollNext()">Next</button>
+</div>
+
+<!-- ❤️ Love Timer -->
+<div class="section">
+<h2>Our Love Started ❤️</h2>
+<h1 id="timer"></h1>
+<p>Since 13 September 2025</p>
+<button onclick="scrollNext()">Next</button>
+</div>
+
+<!-- ❤️ Song -->
+<div class="section">
+<h2>Our Song 🎶</h2>
+<p>Perfect - For Us ❤️</p>
+<audio controls>
+<source src="songs/perfect.mp3" type="audio/mpeg">
+</audio>
+<button onclick="scrollNext()">Next</button>
+</div>
+
+<!-- ❤️ Ring -->
+<div class="section">
+<h2>For You 💍</h2>
+<div class="ring"></div>
+<button onclick="scrollNext()">Next</button>
+</div>
+
+<!-- ❤️ Proposal -->
+<div class="section">
+<h1>Shalini ❤️</h1>
+<h2>Will you be my forever?</h2>
+<button onclick="yes()">YES ❤️</button>
+</div>
+
+<!-- ❤️ Final -->
+<div class="section" id="final">
+<h1>Forever Starts Now 💖</h1>
+<h2>I Love You Infinity Shalini 😘</h2>
+</div>
+
+<script>
+function scrollNext(){
+    window.scrollBy({top:window.innerHeight,behavior:'smooth'});
+}
+
+function yes(){
+    document.getElementById("final").scrollIntoView({behavior:'smooth'});
+}
+
+// Love Timer
+const startDate = new Date("2025-09-13T00:00:00").getTime();
+setInterval(()=>{
+    const now = new Date().getTime();
+    const diff = now - startDate;
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const mins = Math.floor((diff%(1000*60*60))/(1000*60));
+    const secs = Math.floor((diff%(1000*60))/(1000));
+    document.getElementById("timer").innerHTML =
+    days+" Days "+hours+" H "+mins+" M "+secs+" S";
+},1000);
+
+// Hearts animation
+setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+},300);
+</script>
+
+</body>
+</html>
